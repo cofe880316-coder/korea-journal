@@ -107,33 +107,33 @@ const MODE={'0-0':'機場接送','0-2':'飛機','0-4':'機場接送','0-5':'步�
 const NOTES={'0-0':['T1'],'0-2':['T1'],'0-9':['1 號出口'],'0-11':['1 號出口'],'3-0':['1 號出口'],'3-4':['1 號出口'],'3-7':['T1'],'3-9':['T2']};
 const MC={飛機:'blue',地鐵:'green',公車:'green','302號公車':'green',專車:'pink',機場接送:'pink',包車:'pink',步行:'yellow',待確認:'gray'};
 const INFO={
-'0-0':'機場接送前往松山機場第一航廈（T1）。請確認護照、機票與行李。',
-'0-1':'長榮 BR156 於 09:20 起飛，請依航空公司通知的時間提前報到、托運行李。準備護照與登機資料。',
-'0-2':'長榮航空・經濟艙・Airbus A321・機上餐點，從松山機場 T1 出發，飛行約 2 小時 30 分，12:50 抵達金浦國際機場（韓國時間比台灣快 1 小時）。',
-'0-3':'預留 12:50–14:00 入境與領行李。入境表格要求請出發前至官方網站確認。',
-'0-4':'機場接送到弘大民宿，先放行李。民宿提供免費行李寄放；二樓無電梯，搬運行李請留意。',
+'0-0':'06:00 機場接送專車出發，首站前往土城接人。',
+'0-1':'請提前備妥護照及相關旅行文件，並確認行李重量符合航空公司規定。',
+'0-2':'飛行時間約 2 小時 30 分。',
+'0-3':'入境表單由美眞事前申請。',
+'0-4':'',
 '0-5':'步行前往餐廳，約 10 分鐘的時段。',
 '0-6':'午晚餐。地址與營業時間待確認。',
-'0-7':'步行前往換錢所，約 10 分鐘的時段。',
-'0-8':'旅費兌換。換匯需攜帶護照，匯率以現場為準，可在「工具」頁填入實際匯率。',
-'0-9':'搭乘地鐵前往東大門歷史文化公園站，從 1 號出口出站。冬天地鐵站內外溫差大，請留意保暖。',
+'0-7':'',
+'0-8':'建議先兌換適量韓元，無須一次兌換過多，可依旅途中實際消費需求再行兌換，避免剩餘過多現金。',
+'0-9':'',
 '0-10':'東大門購物時間 17:30–20:30。簡報原本列有玩具市場、NYUNYU、MIMI LINE 飾品與 Migliore，各店位置與營業時間待確認。週六人多，請留意隨身物品。',
-'0-11':'搭乘地鐵回弘大，從弘大站 1 號出口出站，再回民宿。晚間 22:00 後請降低音量。',
-'0-12':'就寢。民宿 22:00 後請降低音量。',
-'1-0':'全天包車。時間為預估，以司機安排與交通狀況為準。郊區較冷，請穿防滑鞋、帶手套。',
+'0-11':'',
+'0-12':'建議吃宵夜',
+'1-0':'',
 '1-1':'冬季限定景點。路面可能結冰，請穿防滑鞋慢行。開放狀況請出發前確認。',
-'1-2':'包車前往草莓農場。',
+'1-2':'',
 '1-3':'簡報安排草莓採摘體驗。需確認場次與預約。',
-'1-4':'包車前往午餐餐廳。',
+'1-4':'',
 '1-5':'春川在地特色料理。地址與營業時間待確認。',
-'1-6':'包車前往南怡島。前往方式與班次請確認。',
+'1-6':'',
 '1-7':'簡報稱為「浪漫冬日島嶼」。前往方式與班次請確認。',
-'1-8':'包車前往江村鐵道自行車園區並報到。',
+'1-8':'',
 '1-9':'需預約場次，實際時間以預約為準。冬季日落早，傍晚天色變暗，請確認預約的是哪一站。',
-'1-10':'包車前往晚餐餐廳。日落後山區道路可能結冰，請注意行車安全。',
+'1-10':'',
 '1-11':'簡報安排「百年百歲人蔘雞」，暖心滋補的晚餐。地址與營業時間待確認。',
 '1-12':'步行返回弘大民宿。',
-'1-13':'就寢。晚間 22:00 後請降低音量。',
+'1-13':'建議吃宵夜',
 '2-0':'包車前往早餐餐廳。全天包車，時間為預估，以司機安排與交通狀況為準。',
 '2-1':'早餐。店家地址與營業時間待確認。',
 '2-2':'傳統市集尋寶。營業時間與公休日待確認。',
@@ -160,7 +160,7 @@ const INFO={
 '3-9':'機場接送返家，從松山機場 T2 上車。'};
 P.day=()=>{const d=D[day],now=kst().slice(11,16).replace(':',''),f=v=>v.slice(0,2)+':'+v.slice(2),min=v=>v.slice(0,2)*60+ +v.slice(2),md=i=>D[i][0].slice(0,5).replace('.','/'),rows=d[2].split(';').map((r,i)=>{const[a,ko]=r.split('|'),[tm,...x]=a.split(' '),[s,e]=tm.split('-');return{i,ko,s,e,t:x.join(' '),id:day+'-'+i}});
 return `<div class="days">${D.map((x,i)=>`<button class="${i==day?'on':''}" data-day="${i}">DAY ${i+1}<small>${md(i)}</small></button>`).join('')}</div><div class="pop"><h2 class="dt">DAY ${day+1}・${md(day)}</h2><p class="sub">${d[1].replace('（包車）','')}${/（包車）/.test(d[1])?' <span class="tag pink">全天包車</span>':''}</p><div class="line">`+rows.map(r=>{const{i,ko,s,e,t,id}=r,mode=MODE[id],mv=!!mode,mins=e?min(e)-min(s):0,dur=/BR156/.test(t)?'2 小時 30 分':/BR155/.test(t)?'2 小時 45 分':mins?(mins>=60?Math.floor(mins/60)+' 小時 ':'')+(mins%60?mins%60+' 分':''):'';
-return `<div data-at="2027-${d[0].slice(0,5).replace('.','-')}T${f(s)}:00${['0-0','0-1','0-2','3-8','3-9'].includes(id)?'+08:00':'+09:00'}" class="st ${mv?'move':''} ${day==today()&&now>=s&&now<(e||'2400')?'now':''}"><div class="tm">${f(s)}</div><input type="checkbox" aria-label="完成：${t}" data-done="${id}" ${S.done[id]?'checked':''}><details class="c"${spIdx(t,mode)>=0?` data-spot="${spIdx(t,mode)}"`:''}><summary><div class="ttl ${S.off[id]?'off':''}">${t}${spIdx(t,mode)>=0?' <span class="go" aria-hidden="true">↗</span>':''}</div><div class="tg">${mode&&!(mode==='包車'&&/（包車）/.test(d[1]))?`<span class="tag ${MC[mode]}">${mode==='待確認'?'交通方式待確認':mode}</span>`:''}${(NOTES[id]||[]).map(n=>`<span class="tag note">${n}</span>`).join('')}</div></summary><div class="more"><p>${INFO[id]||'詳細資訊待補充'}</p>${W[day]?.[i]?`<p class="warn">⚠ ${W[day][i]}</p>`:''}${ko?`<p>${ko} <button data-copy="${ko}">複製韓文名</button></p>${nv(ko).replace('NAVER 地圖','地圖與導航')}`:''}</div></details></div>`}).join('')+`</div>
+return `<div data-at="2027-${d[0].slice(0,5).replace('.','-')}T${f(s)}:00${['0-0','0-1','0-2','3-8','3-9'].includes(id)?'+08:00':'+09:00'}" class="st ${mv?'move':''} ${day==today()&&now>=s&&now<(e||'2400')?'now':''}"><div class="tm">${f(s)}</div><input type="checkbox" aria-label="完成：${t}" data-done="${id}" ${S.done[id]?'checked':''}><details class="c"${spIdx(t,mode)>=0?` data-spot="${spIdx(t,mode)}"`:''}><summary><div class="ttl ${S.off[id]?'off':''}">${t}${spIdx(t,mode)>=0?' <span class="go" aria-hidden="true">↗</span>':''}</div><div class="tg">${mode&&!(mode==='包車'&&/（包車）/.test(d[1]))?`<span class="tag ${MC[mode]}">${mode==='待確認'?'交通方式待確認':mode}</span>`:''}${(NOTES[id]||[]).map(n=>`<span class="tag note">${n}</span>`).join('')}</div></summary><div class="more">${INFO[id]===''?'':`<p>${INFO[id]||'詳細資訊待補充'}</p>`}${W[day]?.[i]?`<p class="warn">⚠ ${W[day][i]}</p>`:''}${ko?`<p>${ko} <button data-copy="${ko}">複製韓文名</button></p>${nv(ko).replace('NAVER 地圖','地圖與導航')}`:''}</div></details></div>`}).join('')+`</div>
 <div class="c blue"><h2>注意事項</h2><ul>${[['護照隨身攜帶','郊區較冷，穿防滑鞋','晚間 22:00 後降低音量'],['確認草莓園與鐵道自行車場次','準備手套、暖暖包','確認包車時數與集合點'],['確認包車時數與集合點','用餐前確認牛肉及湯底成分','樂天超市分店待確認'],['確認退房時間與行李寄放','預留前往金浦機場時間','護照與行李再檢查一次']][day].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`};
 function keep(){try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){return false}}
 document.addEventListener('change',e=>{const f=e.target.id=='pic'&&e.target.files[0];if(!f)return;const img=new Image(),url=URL.createObjectURL(f),at=day;img.onload=()=>{const k=Math.min(1,700/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);const list=((S.ph??={})[at]??=[]);list.push(c.toDataURL('image/jpeg',.7));if(!keep()){list.pop();alert('無法儲存照片：空間不足或此預覽不支援儲存')}draw()};img.onerror=()=>alert('無法讀取這張照片');img.src=url});
