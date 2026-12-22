@@ -42,8 +42,8 @@ const flights=()=>[['去程','01.16（六）','pink','BR156','09:20','松山 TSA
 const P={
 home(){const t=today(),after=kst().slice(0,10)>'2027-01-19';
 return `<div class="c hero">${ART}<div class="in"><div class="ttl-row"><div><span class="tag yellow">OUR WINTER ESCAPE</span><h1>首爾冬日旅行</h1><small class="en">KOREA TRAVEL JOURNAL</small></div><div class="stamp" aria-hidden="true"><b>SEOUL</b><i>2027</i><small>WINTER</small></div></div>
-<p class="when">2027.01.16 <small>SAT</small> <span>✈</span> 2027.01.19 <small>TUE</small></p><div class="tear"></div>
-${Date.now()>=DEP?'':`<div class="cd" id="cd">${cd()}</div><small>距離 BR156 松山起飛（01/16 09:20）</small>`}</div></div><h3>✈ 航班資訊</h3>${flights()}`},
+<p class="when">2027.01.16 <small>SAT</small> <span>✈</span> 2027.01.19 <small>TUE</small></p>
+${Date.now()>=DEP?'':`<div class="tear"></div><div class="cd" id="cd">${cd()}</div><small>距離 BR156 松山起飛（01/16 09:20）</small>`}</div></div><h3>✈ 航班資訊</h3>${flights()}`},
 day(){const d=D[day],t=kst().slice(11,16).replace(':','');
 return `<div class="days">${D.map((x,i)=>`<button class="${i==day?'on':''}" data-day="${i}">${x[0].slice(3,5)}<br>DAY ${i+1}</button>`).join('')}</div><div class="pop"><h2>${d[1]}</h2>${d[0]}・住宿：弘大民宿`+d[2].split(';').map((r,i)=>{const[a,ko]=r.split('|'),[tm,...x]=a.split(' '),[s,e]=tm.split('-'),id=day+'-'+i,f=v=>v.slice(0,2)+':'+v.slice(2);
 return `<div class="it ${day==today()&&t>=s&&t<(e||'2400')?'now':''}"><div class="c">${tags(x.join(' '),id)}<small style="display:block">${f(s)}${e?'–'+f(e):' 起'}</small><div class="${S.off[id]?'off':''}"><label><input type="checkbox" data-done="${id}" ${S.done[id]?'checked':''}> ${x.join(' ')}</label></div>
