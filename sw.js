@@ -1,0 +1,3 @@
+const F=['./','index.html','app.js','manifest.json','img/dongdaemun.jpg','img/gongbu.jpg','img/strawberry.jpg','img/dakgalbi.jpg','img/icevalley.jpg','img/railbike.jpg','img/samgyetang.jpg','img/nami.jpg','img/namdaemun.jpg','img/bosung.jpg','img/gwangjang.jpg','img/childpark.jpg','img/yuksalon.jpg','img/baozi.jpg','img/kimgane.jpg','img/lotte.jpg','img/mangwon.jpg'];
+self.addEventListener('install',e=>e.waitUntil(caches.open('v1').then(c=>c.addAll(F))));
+self.addEventListener('fetch',e=>{if(!e.request.url.startsWith(location.origin))return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open('v1').then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request)))});
